@@ -1,0 +1,26 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="16" cy="16" r="16" fill="url(#gradient)"/>
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#7c3aed;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ec4899;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Stylized airplane -->
+  <path d="M8 16 L16 12 L24 16 L16 20 Z" fill="white" opacity="0.9"/>
+  <path d="M16 12 L16 8 L20 10 L16 12" fill="white" opacity="0.8"/>
+  <path d="M16 20 L16 24 L20 22 L16 20" fill="white" opacity="0.8"/>
+  
+  <!-- City skyline -->
+  <rect x="6" y="22" width="2" height="6" fill="white" opacity="0.7"/>
+  <rect x="10" y="20" width="2" height="8" fill="white" opacity="0.7"/>
+  <rect x="14" y="23" width="2" height="5" fill="white" opacity="0.7"/>
+  <rect x="18" y="21" width="2" height="7" fill="white" opacity="0.7"/>
+  <rect x="22" y="22" width="2" height="6" fill="white" opacity="0.7"/>
+  <rect x="26" y="20" width="2" height="8" fill="white" opacity="0.7"/>
+  
+  <!-- Arc elements -->
+  <path d="M4 16 Q 16 6 28 16" stroke="white" stroke-width="1" fill="none" opacity="0.6"/>
+</svg>

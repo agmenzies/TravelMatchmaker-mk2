@@ -1,0 +1,51 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="256" cy="256" r="256" fill="url(#gradient)"/>
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+      <stop offset="20%" style="stop-color:#0ea5e9;stop-opacity:1" />
+      <stop offset="40%" style="stop-color:#10b981;stop-opacity:1" />
+      <stop offset="60%" style="stop-color:#f59e0b;stop-opacity:1" />
+      <stop offset="80%" style="stop-color:#ec4899;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Main airplane -->
+  <path d="M128 256 L256 192 L384 256 L256 320 Z" fill="white" opacity="0.9"/>
+  <path d="M256 192 L256 128 L304 148 L256 192" fill="white" opacity="0.8"/>
+  <path d="M256 320 L256 384 L304 364 L256 320" fill="white" opacity="0.8"/>
+  
+  <!-- Engine details -->
+  <ellipse cx="200" cy="256" rx="12" ry="8" fill="white" opacity="0.7"/>
+  <ellipse cx="312" cy="256" rx="12" ry="8" fill="white" opacity="0.7"/>
+  
+  <!-- City skyline -->
+  <rect x="80" y="340" width="20" height="80" fill="white" opacity="0.7"/>
+  <rect x="108" y="320" width="20" height="100" fill="white" opacity="0.7"/>
+  <rect x="136" y="350" width="20" height="70" fill="white" opacity="0.7"/>
+  <rect x="164" y="330" width="20" height="90" fill="white" opacity="0.7"/>
+  <rect x="192" y="340" width="20" height="80" fill="white" opacity="0.7"/>
+  <rect x="220" y="320" width="20" height="100" fill="white" opacity="0.7"/>
+  <rect x="248" y="350" width="20" height="70" fill="white" opacity="0.7"/>
+  <rect x="276" y="330" width="20" height="90" fill="white" opacity="0.7"/>
+  <rect x="304" y="340" width="20" height="80" fill="white" opacity="0.7"/>
+  <rect x="332" y="320" width="20" height="100" fill="white" opacity="0.7"/>
+  <rect x="360" y="350" width="20" height="70" fill="white" opacity="0.7"/>
+  <rect x="388" y="330" width="20" height="90" fill="white" opacity="0.7"/>
+  <rect x="416" y="340" width="20" height="80" fill="white" opacity="0.7"/>
+  
+  <!-- Rainbow arc elements -->
+  <path d="M60 256 Q 256 80 452 256" stroke="white" stroke-width="8" fill="none" opacity="0.6"/>
+  <path d="M80 256 Q 256 100 432 256" stroke="white" stroke-width="8" fill="none" opacity="0.4"/>
+  <path d="M100 256 Q 256 120 412 256" stroke="white" stroke-width="8" fill="none" opacity="0.2"/>
+  
+  <!-- High Flyve text -->
+  <text x="256" y="450" font-family="Arial, sans-serif" font-size="42" font-weight="bold" text-anchor="middle" fill="white" opacity="0.9">HIGH FLYVE</text>
+  
+  <!-- Decorative elements -->
+  <circle cx="150" cy="180" r="8" fill="white" opacity="0.3"/>
+  <circle cx="362" cy="180" r="8" fill="white" opacity="0.3"/>
+  <circle cx="120" cy="332" r="6" fill="white" opacity="0.3"/>
+  <circle cx="392" cy="332" r="6" fill="white" opacity="0.3"/>
+</svg>
