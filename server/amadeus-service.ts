@@ -418,7 +418,7 @@ export class AmadeusService {
       
       // Use retry service with circuit breaker for API call
       const response = await AmadeusRetryService.withRetry(
-        () => amadeusClient.shopping.flightOffersSearch.get(searchParams),
+        () => getDefaultAmadeusClient().shopping.flightOffersSearch.get(searchParams),
         `flight-search-${params.originLocationCode}`,
         { maxRetries: 2, baseDelay: 1000, timeoutMs: 25000 }
       );
@@ -866,7 +866,7 @@ export class AmadeusService {
       }
 
       // First get hotel IDs for the city
-      const hotelsResponse = await amadeus.referenceData.locations.hotels.byCity.get({
+      const hotelsResponse = await getDefaultAmadeusClient().referenceData.locations.hotels.byCity.get({
         cityCode: cityCode
       });
 
@@ -881,7 +881,7 @@ export class AmadeusService {
       const hotelIds = hotelsResponse.data.slice(0, 10).map((hotel: any) => hotel.hotelId).join(',');
 
       // Search for hotel offers using the correct API endpoint
-      const offersResponse = await amadeus.shopping.hotelOffersSearch.get({
+      const offersResponse = await getDefaultAmadeusClient().shopping.hotelOffersSearch.get({
         hotelIds: hotelIds,
         adults: adults.toString(),
         checkInDate: checkInDate,
@@ -917,7 +917,7 @@ export class AmadeusService {
   ): Promise<HotelOffer[]> {
     try {
       // Get hotels by coordinates
-      const hotelsResponse = await amadeus.referenceData.locations.hotels.byGeocode.get({
+      const hotelsResponse = await getDefaultAmadeusClient().referenceData.locations.hotels.byGeocode.get({
         latitude: latitude.toString(),
         longitude: longitude.toString(),
         radius: radius.toString()
@@ -932,7 +932,7 @@ export class AmadeusService {
       const hotelIds = hotelsResponse.data.slice(0, 10).map((hotel: any) => hotel.hotelId).join(',');
 
       // Search for hotel offers using the correct API endpoint
-      const offersResponse = await amadeus.shopping.hotelOffersSearch.get({
+      const offersResponse = await getDefaultAmadeusClient().shopping.hotelOffersSearch.get({
         hotelIds: hotelIds,
         adults: adults.toString(),
         checkInDate: checkInDate,
@@ -953,7 +953,7 @@ export class AmadeusService {
    */
   async getAirportInfo(iataCode: string): Promise<LocationSearchResult | null> {
     try {
-      const response = await amadeus.referenceData.locations.get({
+      const response = await getDefaultAmadeusClient().referenceData.locations.get({
         keyword: iataCode,
         subType: 'AIRPORT'
       });
@@ -977,7 +977,7 @@ export class AmadeusService {
    */
   async getCityInfo(cityCode: string): Promise<LocationSearchResult | null> {
     try {
-      const response = await amadeus.referenceData.locations.cities.get({
+      const response = await getDefaultAmadeusClient().referenceData.locations.cities.get({
         keyword: cityCode
       });
 
@@ -1009,7 +1009,7 @@ export class AmadeusService {
   async testConnection(): Promise<boolean> {
     try {
       // Simple test call to verify credentials and connectivity
-      const response = await amadeus.referenceData.locations.get({
+      const response = await getDefaultAmadeusClient().referenceData.locations.get({
         keyword: 'LON',
         subType: 'CITY'
       });

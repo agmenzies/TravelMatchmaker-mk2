@@ -4,7 +4,6 @@ import { DestinationCard } from './destination-card';
 import { Button } from '@/components/ui/button';
 import { Map, List, Globe, Filter } from 'lucide-react';
 import { MapLoadingSkeleton } from './map-loading-skeleton';
-import { NoOverlapHandler } from './NoOverlapHandler';
 
 // Lazy load map components
 const InteractiveMercatorMap = lazy(() => 

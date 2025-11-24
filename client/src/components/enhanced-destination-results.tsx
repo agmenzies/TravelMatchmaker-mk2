@@ -13,7 +13,6 @@ import { persistentStorage, STORAGE_KEYS } from '@/lib/persistent-storage';
 import { Pagination } from './pagination';
 import { DestinationCard } from './destination-card';
 import { DestinationResultsWithMap } from './destination-results-with-map';
-import { NoOverlapHandler } from '../../../archive/legacy-components/NoOverlapHandler';
 import { SimpleMapVisual } from './simple-map-visual';
 import { LeafletMapVisual } from './leaflet-map-visual';
 import { MercatorMapVisual } from './mercator-map-visual';
