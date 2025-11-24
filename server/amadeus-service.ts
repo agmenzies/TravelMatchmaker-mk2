@@ -18,12 +18,23 @@ console.log(`🔧 Default API Hostname: ${defaultCredentials.hostname === 'produ
 // Client memoization for performance optimization
 const clientCache = new Map<string, Amadeus>();
 
-// Default Amadeus client for backward compatibility
-const amadeus = new Amadeus({
-  clientId: defaultCredentials.clientId,
-  clientSecret: defaultCredentials.clientSecret,
-  hostname: defaultCredentials.hostname
-});
+// Default Amadeus client - lazy initialization to handle missing credentials gracefully
+let amadeus: Amadeus | null = null;
+
+function getDefaultAmadeusClient(): Amadeus {
+  if (!amadeus) {
+    const creds = config.getCredentials();
+    if (!creds.clientId || !creds.clientSecret) {
+      throw new Error('Amadeus credentials not configured. Please set AMADEUS_PROD_CLIENT_ID and AMADEUS_PROD_CLIENT_SECRET');
+    }
+    amadeus = new Amadeus({
+      clientId: creds.clientId,
+      clientSecret: creds.clientSecret,
+      hostname: creds.hostname
+    });
+  }
+  return amadeus;
+}
 
 // Rate limiting configuration for development - MORE AGGRESSIVE LIMITS
 const RATE_LIMIT_CONFIG = {
