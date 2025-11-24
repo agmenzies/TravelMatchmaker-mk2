@@ -44,8 +44,8 @@ export class AmadeusConfig {
     } else if (explicitEnv === 'test') {
       environment = 'test';
       hostname = 'test';
-      clientId = process.env.AMADEUS_TEST_CLIENT_ID || process.env.AMADEUS_CLIENT_ID || '';
-      clientSecret = process.env.AMADEUS_TEST_CLIENT_SECRET || process.env.AMADEUS_CLIENT_SECRET || '';
+      clientId = process.env.AMADEUS_TEST_CLIENT_ID || process.env.AMADEUS_PROD_CLIENT_ID || process.env.AMADEUS_CLIENT_ID || '';
+      clientSecret = process.env.AMADEUS_TEST_CLIENT_SECRET || process.env.AMADEUS_PROD_CLIENT_SECRET || process.env.AMADEUS_CLIENT_SECRET || '';
     } else {
       // Fallback to domain-based detection for backward compatibility
       const domain = process.env.REPLIT_DOMAIN || 'workspace';
@@ -59,8 +59,8 @@ export class AmadeusConfig {
       } else {
         environment = 'test';
         hostname = 'test';
-        clientId = process.env.AMADEUS_TEST_CLIENT_ID || process.env.AMADEUS_CLIENT_ID || '';
-        clientSecret = process.env.AMADEUS_TEST_CLIENT_SECRET || process.env.AMADEUS_CLIENT_SECRET || '';
+        clientId = process.env.AMADEUS_TEST_CLIENT_ID || process.env.AMADEUS_PROD_CLIENT_ID || process.env.AMADEUS_CLIENT_ID || '';
+        clientSecret = process.env.AMADEUS_TEST_CLIENT_SECRET || process.env.AMADEUS_PROD_CLIENT_SECRET || process.env.AMADEUS_CLIENT_SECRET || '';
       }
     }
 
@@ -96,8 +96,8 @@ export class AmadeusConfig {
       clientSecret = process.env.AMADEUS_PROD_CLIENT_SECRET || process.env.AMADEUS_CLIENT_SECRET || '';
     } else {
       hostname = 'test';
-      clientId = process.env.AMADEUS_TEST_CLIENT_ID || process.env.AMADEUS_CLIENT_ID || '';
-      clientSecret = process.env.AMADEUS_TEST_CLIENT_SECRET || process.env.AMADEUS_CLIENT_SECRET || '';
+      clientId = process.env.AMADEUS_TEST_CLIENT_ID || process.env.AMADEUS_PROD_CLIENT_ID || process.env.AMADEUS_CLIENT_ID || '';
+      clientSecret = process.env.AMADEUS_TEST_CLIENT_SECRET || process.env.AMADEUS_PROD_CLIENT_SECRET || process.env.AMADEUS_CLIENT_SECRET || '';
     }
 
     if (!clientId || !clientSecret) {
