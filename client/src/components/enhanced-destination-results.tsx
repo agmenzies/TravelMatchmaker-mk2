@@ -338,21 +338,6 @@ export function EnhancedDestinationResults({
   const originalDepartureCities = searchResults?.departureCities || searchData?.departureCities || [];
 
   if (!destinations || destinations.length === 0) {
-    // Check if this is a no overlap scenario vs general empty state
-    const hasNoOverlap = searchResults?.hasNoOverlap || false;
-    const searchDepartureCities = searchResults?.departureCities || searchData?.departureCities || [];
-    
-    if (hasNoOverlap && searchDepartureCities.length > 0) {
-      // Show NoOverlapHandler for constraint analysis and retry functionality
-      return (
-        <NoOverlapHandler
-          departureCities={searchDepartureCities}
-          onRetrySearch={onRetrySearch}
-          searchData={searchData}
-        />
-      );
-    }
-    
     // Default empty state for other scenarios
     return (
       <div className="text-center py-12">
@@ -361,7 +346,13 @@ export function EnhancedDestinationResults({
             <MapPin className="w-8 h-8 text-gray-400" />
           </div>
           <h3 className="text-lg font-semibold text-gray-900 mb-2">No destinations found</h3>
-          <p className="text-gray-600">Try adjusting your search criteria or departure cities</p>
+          <p className="text-gray-600 mb-6">Unfortunately, no destinations are reachable from all your selected departure cities with direct flights on this date.</p>
+          <Button
+            onClick={() => window.history.back()}
+            className="bg-blue-600 hover:bg-blue-700 text-white"
+          >
+            Back to Search
+          </Button>
         </div>
       </div>
     );
