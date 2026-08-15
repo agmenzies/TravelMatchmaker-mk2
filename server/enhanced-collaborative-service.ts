@@ -3,6 +3,7 @@ import { z } from 'zod';
 import bcrypt from 'bcryptjs';
 import { v4 as uuidv4 } from 'uuid';
 import { db } from './db';
+import { generateShareToken } from './lib/share-token';
 import { collaborativeTravelPlans } from '@shared/schema';
 import type { 
   InsertCollaborativeTravelPlan, 
@@ -74,8 +75,9 @@ export class EnhancedCollaborativeService {
     shareUrl: string;
     organizer: User;
   }> {
-    // Generate unique share token
-    const shareToken = `itinerary-${Date.now()}-${Math.random().toString(36).substring(2, 8)}`;
+    // Generate unique share token. This token IS the access control for every route in
+    // enhanced-routes.ts — see server/lib/share-token.ts for why it must come from a CSPRNG.
+    const shareToken = generateShareToken('itinerary');
     
     // Hash password if provided
     let passwordHash = null;

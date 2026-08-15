@@ -12,6 +12,7 @@ import type { AirportResolution } from './universal-airport-resolver';
 import { apiConstrainedResolver } from './api-constrained-resolver';
 import type { ConstrainedAirportResolution } from './api-constrained-resolver';
 import { originDestinationCacheService } from './origin-destination-cache';
+import { computeCommonDestinations } from './lib/destination-intersection';
 
 export interface DepartureCityInput {
   city: string;
@@ -443,85 +444,22 @@ export class AuthenticSearchService {
     destinationSets: Map<string, Set<string>>,
     departures: { city: string; iataCode: string }[]
   ): Set<string> {
-    if (departures.length === 0) return new Set();
-    if (departures.length === 1) {
-      const singleSet = destinationSets.get(departures[0].iataCode);
-      return new Set(singleSet || []);
-    }
+    // The algorithm lives in server/lib/destination-intersection.ts so its four invariants
+    // can be tested without an API key or a database. Do not reimplement it here.
+    const { destinations, stats } = computeCommonDestinations(destinationSets, departures);
 
-    console.log('🔄 OPTIMIZED: Using hash-set intersection algorithm...');
-
-    // Step 1: Normalize and de-duplicate each origin list
-    const normalizedSets: Set<string>[] = [];
-    let setInfos: { originCode: string; size: number; index: number }[] = [];
-
-    for (let i = 0; i < departures.length; i++) {
-      const departureCode = departures[i].iataCode;
-      const rawDestinations = destinationSets.get(departureCode) || new Set();
-      
-      // Normalize IATA codes (uppercase, trim) and de-duplicate
-      const normalizedSet = new Set<string>();
-      for (const dest of Array.from(rawDestinations)) {
-        const normalized = dest.trim().toUpperCase();
-        if (normalized.length === 3 && /^[A-Z]{3}$/.test(normalized)) {
-          normalizedSet.add(normalized);
-        }
-      }
-      
-      normalizedSets.push(normalizedSet);
-      setInfos.push({
-        originCode: departureCode,
-        size: normalizedSet.size,
-        index: i
+    if (departures.length > 1) {
+      console.log('🔄 OPTIMIZED: Using hash-set intersection algorithm...');
+      departures.forEach((departure, i) => {
+        console.log(`   ${departure.iataCode}: ${stats.normalisedSizes[i]} normalized destinations`);
       });
-      
-      console.log(`   ${departureCode}: ${normalizedSet.size} normalized destinations`);
+      console.log(`🎯 Using smallest set (${stats.driverOrigin}: ${stats.driverSize} destinations) as driver`);
+      console.log(`✅ OPTIMIZED: Found ${destinations.size + stats.excludedDepartures} common destinations`);
+      console.log(`📊 Performance: O(${stats.totalInputSize}) normalization + ${stats.membershipChecks} membership checks`);
+      console.log(`🎯 OPTIMIZED: Final result ${destinations.size} destinations (after excluding ${stats.excludedDepartures} departure cities)`);
     }
 
-    // Step 2: Pick the smallest set as the driver for O(|S|*(m-1)) efficiency
-    setInfos.sort((a, b) => a.size - b.size);
-    const smallestIndex = setInfos[0].index;
-    const baseSet = normalizedSets[smallestIndex];
-    
-    console.log(`🎯 Using smallest set (${setInfos[0].originCode}: ${baseSet.size} destinations) as driver`);
-
-    // Step 3: For each destination in base set, check if it appears in ALL other sets
-    const commonDestinations = new Set<string>();
-    
-    for (const destination of Array.from(baseSet)) {
-      let isInAllSets = true;
-      
-      // Check membership in all other sets (O(1) per check with Set)
-      for (let i = 0; i < normalizedSets.length; i++) {
-        if (i === smallestIndex) continue; // Skip the base set
-        
-        if (!normalizedSets[i].has(destination)) {
-          isInAllSets = false;
-          break; // Early exit on first miss
-        }
-      }
-      
-      if (isInAllSets) {
-        commonDestinations.add(destination);
-      }
-    }
-
-    const totalInputSize = normalizedSets.reduce((sum, set) => sum + set.size, 0);
-    console.log(`✅ OPTIMIZED: Found ${commonDestinations.size} common destinations`);
-    console.log(`📊 Performance: O(${totalInputSize}) normalization + O(${baseSet.size}×${departures.length - 1}) checks = ${totalInputSize + (baseSet.size * (departures.length - 1))} operations`);
-
-    // Step 4: Additional filtering - exclude all departure cities from final results
-    const departureIATAs = new Set(departures.map(d => d.iataCode.toUpperCase()));
-    const filteredDestinations = new Set<string>();
-    
-    for (const dest of Array.from(commonDestinations)) {
-      if (!departureIATAs.has(dest)) {
-        filteredDestinations.add(dest);
-      }
-    }
-
-    console.log(`🎯 OPTIMIZED: Final result ${filteredDestinations.size} destinations (after excluding ${departureIATAs.size} departure cities)`);
-    return filteredDestinations;
+    return destinations;
   }
 
   /**
